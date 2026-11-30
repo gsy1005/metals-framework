@@ -1180,7 +1180,7 @@ function renderModule(mod){
     const nodes = NODES.filter(n => n.mod === mod);
     const side = nodes.map(n => `<a onclick="document.getElementById('n${n.no.replace(/\./g,'_')}').scrollIntoView({behavior:'smooth'})">${n.no} ${n.name}</a>`).join('');
     const banner = mod === "news"
-      ? `<div class="anchor-banner"><div class="lab">信息速递 · NEWS FLOW</div><p style="font-size:12.5px;color:var(--ink2)">官方研报 / 知识星球等平台 / 小作文（自己管理输入）——观点与信息流的入库口。9.2 知识星球已接入（纪要小能手星球，近 30 天有色相关条目按品种分桶，每日随日更管线刷新；全量存档 📁 网站构建/小作文平台/data/zsxq_metals.json）；9.3 小作文用 WorkBuddy 抓取微信消息汇总入库。</p></div>`
+      ? `<div class="anchor-banner"><div class="lab">信息速递 · NEWS FLOW</div><p style="font-size:12.5px;color:var(--ink2)">官方研报 / 知识星球等平台 / 小作文（WorkBuddy 抓取微信消息汇总）——观点与信息流的入库口。9.2 知识星球已接入（纪要小能手星球，近 30 天有色相关条目按品种分桶，每日随日更管线刷新；全量存档 📁 网站构建/小作文平台/data/zsxq_metals.json）；9.3 小作文用 WorkBuddy 抓取微信消息汇总入库。</p></div>`
       : `<div class="anchor-banner"><div class="lab">数据资产台账 · DATA LEDGER</div><p style="font-size:12.5px;color:var(--ink2)">每品种登记：Excel 真源（路径+sheet+口径）→ zhiji ID → 脚本 → ⏰ 定时任务 → 缺口。总台账 = 📁 有色与新能源产业链_研究目录映射_20260810.md；品种 SOP = 各品种文件夹 AGENTS.md。</p></div>`;
     $app.innerHTML = `<div class="board"><div class="sidebar"><div class="grp">${MODULE_TITLES[mod]}</div>${side}</div><div class="content">${banner}<div class="cards3">${nodes.map(n => cardHtml(n, null)).join('')}</div>${mod === "news" && window.newsZsxqHtml ? window.newsZsxqHtml() : ""}</div></div>`;
     return;
